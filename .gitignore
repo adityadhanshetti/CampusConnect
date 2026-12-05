@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+dist/
+target/
+
+# Local runtime files
+backend/uploads/
+backend/run.log
+backend/run.err
+*.log
+
+# Secrets
+.env
+.env.local
+!.env.example
+
+# IDE
+.idea/
+.vscode/

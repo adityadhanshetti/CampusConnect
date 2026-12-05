@@ -1,0 +1,54 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: campusconnect
+  autoconfigure:
+    # Authentication is handled by the Clerk token filter, so Spring's default in-memory user is not wanted
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/campusconnect}
+      auto-index-creation: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  clerk:
+    # Sign-in is handled by Clerk. The API only verifies the session token Clerk issues to the browser.
+    # JWKS URL and issuer are both shown in the Clerk dashboard (API keys > Show JWT public key / Frontend API URL):
+    #   issuer   = https://<your-instance>.clerk.accounts.dev      (the Frontend API URL)
+    #   jwks-url = <issuer>/.well-known/jwks.json
+    issuer: ${CLERK_ISSUER:}
+    jwks-url: ${CLERK_JWKS_URL:}
+    # Secret key (sk_...) lets the API look up the email and name of a user the first time they appear.
+    secret-key: ${CLERK_SECRET_KEY:}
+    api-url: ${CLERK_API_URL:https://api.clerk.com}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  college:
+    # Comma separated email domains (or suffixes) a college email must end with, for example: ac.in,edu,college.edu
+    # Empty means every domain is accepted. Clerk verifies that the person owns the mailbox.
+    allowed-domains: ${ALLOWED_EMAIL_DOMAINS:}
+  upload:
+    dir: ${UPLOAD_DIR:./uploads}
+  admin:
+    # The account that signs in with this email address becomes the administrator.
+    email: ${ADMIN_EMAIL:admin@campusconnect.local}
+  seed:
+    enabled: ${SEED_DEMO_DATA:true}
+
+logging:
+  level:
+    com.campusconnect: INFO
