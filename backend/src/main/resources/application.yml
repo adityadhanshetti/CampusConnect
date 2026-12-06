@@ -51,9 +51,9 @@ app:
     folder: ${CLOUDINARY_FOLDER:campusconnect}
   admin:
     # The account that signs in with this email address becomes the administrator.
-    email: ${ADMIN_EMAIL:admin@campusconnect.local}
+    email: ${ADMIN_EMAIL:adityadhanshetti@gmail.com}
   seed:
-    enabled: ${SEED_DEMO_DATA:true}
+    enabled: ${SEED_DEMO_DATA:false}
 
 logging:
   level:

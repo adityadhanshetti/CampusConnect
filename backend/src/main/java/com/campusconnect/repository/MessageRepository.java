@@ -8,5 +8,6 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 public interface MessageRepository extends MongoRepository<Message, String> {
     Page<Message> findByCollaborationId(String collaborationId, Pageable pageable);
     long countByCollaborationId(String collaborationId);
+    void deleteByCollaborationId(String collaborationId);
 }
 

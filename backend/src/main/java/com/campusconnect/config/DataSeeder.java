@@ -10,7 +10,9 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -40,7 +42,9 @@ public class DataSeeder implements ApplicationRunner {
     private final DiscussionRepository discussions;
     private final CommentRepository comments;
     private final TeamRequirementRepository teams;
+    private final TeamApplicationRepository teamApplications;
     private final FeedbackRepository feedback;
+    private final NotificationRepository notifications;
     private final SkillService skillService;
     private final ReputationService reputation;
     private final boolean seedDemo;
@@ -48,9 +52,10 @@ public class DataSeeder implements ApplicationRunner {
     public DataSeeder(UserRepository users, StudentProfileRepository profiles, HelpRequestRepository helpRequests,
                       CollaborationRequestRepository requests, CollaborationRepository collaborations,
                       TaskRepository tasks, MessageRepository messages, DiscussionRepository discussions,
-                      CommentRepository comments, TeamRequirementRepository teams, FeedbackRepository feedback,
-                      SkillService skillService, ReputationService reputation,
-                      @Value("${app.seed.enabled}") boolean seedDemo) {
+                      CommentRepository comments, TeamRequirementRepository teams,
+                      TeamApplicationRepository teamApplications, FeedbackRepository feedback,
+                      NotificationRepository notifications, SkillService skillService, ReputationService reputation,
+                      @Value("${app.seed.enabled:false}") boolean seedDemo) {
         this.users = users;
         this.profiles = profiles;
         this.helpRequests = helpRequests;
@@ -61,7 +66,9 @@ public class DataSeeder implements ApplicationRunner {
         this.discussions = discussions;
         this.comments = comments;
         this.teams = teams;
+        this.teamApplications = teamApplications;
         this.feedback = feedback;
+        this.notifications = notifications;
         this.skillService = skillService;
         this.reputation = reputation;
         this.seedDemo = seedDemo;
@@ -72,8 +79,63 @@ public class DataSeeder implements ApplicationRunner {
         seedCategories();
         if (seedDemo && users.countByRole(Role.STUDENT) == 0) {
             seedDemoCampus();
-            log.info("Demo campus created. Sign in as aarav@northfield.example.edu with the SEED_DEMO_PASSWORD.");
+            log.info("Demo campus created.");
+        } else if (!seedDemo) {
+            cleanupDemoCampus();
         }
+    }
+
+    /** Removes seeded @northfield.example.edu demo accounts and their sample records without touching real users. */
+    private void cleanupDemoCampus() {
+        List<User> demoUsers = users.findAll().stream()
+                .filter(u -> u.clerkId == null && u.email != null && u.email.endsWith("@northfield.example.edu"))
+                .toList();
+        if (demoUsers.isEmpty()) {
+            return;
+        }
+        Set<String> demoIds = demoUsers.stream().map(u -> u.id).collect(Collectors.toSet());
+
+        for (String demoId : demoIds) {
+            for (Collaboration c : collaborations.findByMemberIdsOrderByUpdatedAtDesc(demoId)) {
+                if (demoIds.contains(c.ownerId) || demoIds.containsAll(c.memberIds)) {
+                    tasks.deleteByCollaborationId(c.id);
+                    messages.deleteByCollaborationId(c.id);
+                    feedback.deleteByCollaborationId(c.id);
+                    requests.deleteAll(requests.findByCollaborationId(c.id));
+                    collaborations.delete(c);
+                }
+            }
+            for (HelpRequest h : helpRequests.findByOwnerIdOrderByCreatedAtDesc(demoId)) {
+                requests.deleteAll(requests.findByHelpRequestId(h.id));
+                helpRequests.delete(h);
+            }
+            requests.deleteAll(requests.findBySenderIdOrderByCreatedAtDesc(demoId));
+            requests.deleteAll(requests.findByReceiverIdOrderByCreatedAtDesc(demoId));
+
+            for (TeamRequirement t : teams.findByLeaderIdOrderByCreatedAtDesc(demoId)) {
+                teamApplications.deleteByTeamId(t.id);
+                teams.delete(t);
+            }
+            teamApplications.deleteAll(teamApplications.findByApplicantIdOrderByCreatedAtDesc(demoId));
+            notifications.deleteByUserId(demoId);
+            profiles.deleteByUserId(demoId);
+        }
+
+        for (Discussion d : discussions.findAll()) {
+            if (demoIds.contains(d.authorId)) {
+                comments.deleteByDiscussionId(d.id);
+                discussions.delete(d);
+            }
+        }
+        List<Comment> demoComments = comments.findAll().stream()
+                .filter(c -> demoIds.contains(c.authorId))
+                .toList();
+        if (!demoComments.isEmpty()) {
+            comments.deleteAll(demoComments);
+        }
+
+        users.deleteAll(demoUsers);
+        log.info("Removed {} seeded demo accounts and their sample campus data", demoUsers.size());
     }
 
     private void seedCategories() {

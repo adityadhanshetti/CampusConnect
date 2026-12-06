@@ -10,5 +10,6 @@ public interface NotificationRepository extends MongoRepository<Notification, St
     long countByUserIdAndReadFalse(String userId);
     boolean existsByUserIdAndTypeAndLinkAndReadFalse(String userId, com.campusconnect.enums.NotificationType type, String link);
     List<Notification> findByUserIdAndReadFalse(String userId);
+    void deleteByUserId(String userId);
 }
 
