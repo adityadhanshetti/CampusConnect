@@ -43,6 +43,12 @@ app:
     allowed-domains: ${ALLOWED_EMAIL_DOMAINS:}
   upload:
     dir: ${UPLOAD_DIR:./uploads}
+  cloudinary:
+    url: ${CLOUDINARY_URL:}
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+    api-key: ${CLOUDINARY_API_KEY:}
+    api-secret: ${CLOUDINARY_API_SECRET:}
+    folder: ${CLOUDINARY_FOLDER:campusconnect}
   admin:
     # The account that signs in with this email address becomes the administrator.
     email: ${ADMIN_EMAIL:admin@campusconnect.local}

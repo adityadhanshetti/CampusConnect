@@ -1,0 +1,9 @@
+target/
+uploads/
+.env
+*.log
+.mvn/
+mvnw
+mvnw.cmd
+scripts/
+run-dev.ps1
