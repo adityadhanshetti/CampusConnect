@@ -42,7 +42,7 @@ public class SecurityConfig {
                 .frameOptions(f -> f.deny())
                 .referrerPolicy(r -> r.policy(org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy.SAME_ORIGIN)))
             .authorizeHttpRequests(a -> a
-                .requestMatchers(HttpMethod.GET, "/api/skills/**", "/api/public/**", "/api/files/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/", "/api/skills/**", "/api/public/**", "/api/files/**").permitAll()
                 .requestMatchers("/ws/**").permitAll() // STOMP frames are authenticated by StompAuthInterceptor
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
