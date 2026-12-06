@@ -7,7 +7,8 @@ RUN mvn -B -q dependency:go-offline
 
 COPY src ./src
 RUN mvn -B -DskipTests package \
-    && java -Djarmode=tools -jar target/*.jar extract --layers --destination extracted
+    && cp target/*.jar app.jar \
+    && java -Djarmode=tools -jar app.jar extract --layers --destination extracted
 
 # Stage 2: Minimal non-root JRE runtime tuned for 512MB container limits
 FROM eclipse-temurin:17-jre-alpine
@@ -29,4 +30,4 @@ ENV PORT=8080 \
 
 EXPOSE 8080
 
-ENTRYPOINT ["java", "org.springframework.boot.loader.launch.JarLauncher"]
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
