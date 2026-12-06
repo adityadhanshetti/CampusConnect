@@ -11,6 +11,7 @@ import com.campusconnect.service.SkillService;
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.DefaultApplicationArguments;
 
@@ -60,6 +61,11 @@ class DataSeederTest {
                 });
 
         SkillService skillService = new SkillService(noopRepo(SkillRepository.class)) {
+            @Override
+            public void ensureAll(Map<SkillType, List<String>> defaultsByType) {
+                defaultsByType.values().forEach(ensuredSkills::addAll);
+            }
+
             @Override
             public void ensure(String name, SkillType type) {
                 ensuredSkills.add(name);

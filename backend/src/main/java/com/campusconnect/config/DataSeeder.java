@@ -10,6 +10,7 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -139,19 +140,14 @@ public class DataSeeder implements ApplicationRunner {
     }
 
     private void seedCategories() {
-        for (String s : List.of("Artificial Intelligence", "Machine Learning", "Deep Learning", "Web Development",
-                "Android Development", "Java Development", "Python Development", "Data Science", "Cloud Computing",
-                "Cybersecurity", "Blockchain", "UI/UX Design", "Internet of Things", "Competitive Programming")) {
-            skillService.ensure(s, SkillType.TECHNICAL);
-        }
-        for (String s : List.of("Graphic Design", "Content Writing", "Marketing", "Business Development", "Research",
-                "Entrepreneurship", "Presentation Design")) {
-            skillService.ensure(s, SkillType.NON_TECHNICAL);
-        }
-        for (String s : List.of("Programming", "AI/ML", "Web Development", "Career Guidance", "College Events",
-                "Project Ideas", "General Discussions")) {
-            skillService.ensure(s, SkillType.DISCUSSION_CATEGORY);
-        }
+        skillService.ensureAll(Map.of(
+                SkillType.TECHNICAL, List.of("Artificial Intelligence", "Machine Learning", "Deep Learning", "Web Development",
+                        "Android Development", "Java Development", "Python Development", "Data Science", "Cloud Computing",
+                        "Cybersecurity", "Blockchain", "UI/UX Design", "Internet of Things", "Competitive Programming"),
+                SkillType.NON_TECHNICAL, List.of("Graphic Design", "Content Writing", "Marketing", "Business Development", "Research",
+                        "Entrepreneurship", "Presentation Design"),
+                SkillType.DISCUSSION_CATEGORY, List.of("Programming", "AI/ML", "Web Development", "Career Guidance", "College Events",
+                        "Project Ideas", "General Discussions")));
     }
 
     // ------------------------------------------------------------------ demo campus

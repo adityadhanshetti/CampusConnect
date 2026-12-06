@@ -7,7 +7,12 @@ import com.campusconnect.exception.ApiException;
 import com.campusconnect.model.Skill;
 import com.campusconnect.repository.SkillRepository;
 import com.campusconnect.util.TextUtil;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import org.springframework.stereotype.Service;
 
 /** Skill, interest and discussion categories. Students read them, admins manage them. */
@@ -64,6 +69,29 @@ public class SkillService {
             throw ApiException.notFound("Category not found");
         }
         repository.deleteById(id);
+    }
+
+    /** Inserts missing defaults in one batch without touching anything an admin changed. */
+    public void ensureAll(Map<SkillType, List<String>> defaultsByType) {
+        Set<String> existing = new HashSet<>();
+        for (Skill s : repository.findAll()) {
+            existing.add(s.type.name() + "|" + s.name.toLowerCase(Locale.ROOT));
+        }
+        List<Skill> toCreate = new ArrayList<>();
+        defaultsByType.forEach((type, names) -> {
+            for (String name : names) {
+                String key = type.name() + "|" + name.toLowerCase(Locale.ROOT);
+                if (existing.add(key)) {
+                    Skill s = new Skill();
+                    s.name = name;
+                    s.type = type;
+                    toCreate.add(s);
+                }
+            }
+        });
+        if (!toCreate.isEmpty()) {
+            repository.saveAll(toCreate);
+        }
     }
 
     /** Inserts missing defaults without touching anything an admin changed. */

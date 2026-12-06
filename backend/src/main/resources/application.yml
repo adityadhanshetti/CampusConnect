@@ -1,5 +1,9 @@
 server:
+  address: 0.0.0.0
   port: ${PORT:8080}
+  tomcat:
+    threads:
+      max: 50
   error:
     include-message: never
     include-stacktrace: never
@@ -7,6 +11,8 @@ server:
 spring:
   application:
     name: campusconnect
+  jmx:
+    enabled: false
   autoconfigure:
     # Authentication is handled by the Clerk token filter, so Spring's default in-memory user is not wanted
     exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
