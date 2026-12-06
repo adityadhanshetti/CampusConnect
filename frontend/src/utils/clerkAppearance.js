@@ -7,7 +7,7 @@ export const clerkAppearance = {
     colorBackground: '#ffffff',
     colorInputBackground: '#ffffff',
     colorDanger: '#b42318',
-    fontFamily: '"Figtree", ui-sans-serif, system-ui, sans-serif',
+    fontFamily: '"Poppins", "Inter", ui-sans-serif, system-ui, sans-serif',
     borderRadius: '0.625rem',
   },
   elements: {

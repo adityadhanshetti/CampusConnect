@@ -22,7 +22,7 @@ function Preview() {
       <div className="grid gap-0 md:grid-cols-[1.1fr_1fr]">
         <div className="space-y-3 p-5">
           <span className="inline-flex h-6 items-center rounded-md bg-match-soft px-2 text-xs font-medium text-match">Open</span>
-          <h3 className="font-display text-[26px] leading-tight text-ink">Debug a Spring Boot JWT filter that rejects valid tokens</h3>
+          <h3 className="font-display text-[22px] leading-tight text-ink">Debug a Spring Boot JWT filter that rejects valid tokens</h3>
           <p className="text-sm text-ink-2">Tokens verify in a unit test but every request through the filter returns 401. Need a second pair of eyes before Friday.</p>
           <div className="flex flex-wrap gap-1.5 pt-1">
             {['Spring Boot', 'Java', 'REST APIs'].map((s) => (
@@ -96,7 +96,7 @@ export default function Landing() {
         <section className="mx-auto max-w-[1200px] px-5 pb-16 pt-12 sm:px-8 lg:pt-20">
           <div className="max-w-3xl">
             <p className="mb-4 font-mono text-[13px] text-accent">Connect. Collaborate. Create. Grow.</p>
-            <h1 className="font-display text-[44px] leading-[1.05] text-ink sm:text-[64px]">
+            <h1 className="font-display text-[36px] leading-[1.15] text-ink sm:text-[50px]">
               Stuck on a project? Someone on your campus already knows how.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-ink-2">
@@ -165,7 +165,7 @@ export default function Landing() {
         </section>
 
         <section className="mx-auto max-w-[1200px] px-5 py-20 text-center sm:px-8">
-          <h2 className="mx-auto max-w-2xl font-display text-[40px] leading-tight text-ink">
+          <h2 className="mx-auto max-w-2xl font-display text-[34px] leading-tight text-ink">
             {s ? `Join ${pluralize(s.students, 'student')} already on campus` : 'Start with one request'}
           </h2>
           <Button to={user ? home : '/register'} size="lg" className="mt-8">

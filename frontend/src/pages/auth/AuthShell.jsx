@@ -21,7 +21,7 @@ export default function AuthShell({ title, subtitle, children, footer, wide = fa
             <circle cx="200" cy="260" r="170" stroke="#4338ca" strokeWidth="28" />
             <circle cx="320" cy="260" r="170" stroke="#2dd4bf" strokeWidth="28" strokeOpacity="0.85" />
           </svg>
-          <p className="relative max-w-sm font-display text-[34px] leading-[1.15] text-white">
+          <p className="relative max-w-sm font-display text-[26px] leading-[1.3] text-white">
             The right teammate is usually one department away.
           </p>
           <p className="relative mt-4 max-w-sm text-sm text-white/70">

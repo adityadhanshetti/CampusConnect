@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { useAuth as useClerkAuth } from '@clerk/clerk-react'
+import { useAuth as useClerkAuth } from '@clerk/react'
 import { setTokenGetter, errorMessage } from '../services/api'
 import { authApi } from '../services/endpoints'
 import { connectSocket, disconnectSocket } from '../services/socket'

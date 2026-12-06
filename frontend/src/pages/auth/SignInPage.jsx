@@ -1,4 +1,4 @@
-import { SignIn, SignUp } from '@clerk/clerk-react'
+import { SignIn, SignUp } from '@clerk/react'
 import AuthShell from './AuthShell'
 import { clerkAppearance } from '../../utils/clerkAppearance'
 

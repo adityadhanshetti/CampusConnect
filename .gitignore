@@ -17,3 +17,5 @@ backend/run.err
 # IDE
 .idea/
 .vscode/
+
+.env
